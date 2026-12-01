@@ -15,7 +15,7 @@ const Experience = () => {
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
           <span className="block text-[12px] font-mono text-muted-foreground mb-2">
-            06 / Experience
+            04 / Experience
           </span>
           <h2 className="text-[28px] sm:text-[36px] font-medium tracking-[-0.02em] leading-[1.15] text-foreground">
             Work history

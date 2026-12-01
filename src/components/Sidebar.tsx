@@ -14,7 +14,6 @@ const baseNavLinks: { id: SectionId; label: string }[] = [
   { id: "profile", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
-  { id: "hackathons", label: "Hackathons" },
   { id: "blogs", label: "Blogs" },
   { id: "services", label: "Expertise" },
   { id: "contact", label: "Contact" },

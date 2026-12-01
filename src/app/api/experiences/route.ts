@@ -5,6 +5,16 @@ import { verifyToken } from '@/lib/auth';
 
 const DEFAULT_EXPERIENCES = [
   {
+    role: "Freelance Full-Stack & AI Developer",
+    company: "Independent / Freelance",
+    location: "Remote",
+    workType: "Freelance",
+    period: "Present",
+    description: "Working on freelance projects delivering AI-powered applications, building automation workflows, and developing custom AI agents for production use.",
+    visible: true,
+    order: 0
+  },
+  {
     role: "Junior Full Stack Developer",
     company: "Infoquestpro",
     location: "Poland",

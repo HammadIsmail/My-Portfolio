@@ -105,7 +105,7 @@ const Contact = () => {
             <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
               <div>
                 <span className="block text-[12px] font-mono text-muted-foreground mb-2">
-                  08 / Contact
+                  06 / Contact
                 </span>
                 <h2 className="text-[28px] sm:text-[36px] font-medium tracking-[-0.02em] leading-[1.15] text-foreground mb-3">
                   Let&apos;s work together

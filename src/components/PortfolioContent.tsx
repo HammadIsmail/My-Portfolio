@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
-import Hackathons from "@/components/Hackathons";
 import HackathonDetail from "@/components/HackathonDetail";
 import Blogs from "@/components/Blogs";
 import BlogDetail from "@/components/BlogDetail";
@@ -48,7 +47,6 @@ const PortfolioContent = () => {
       <Hero />
       <Skills />
       <Projects />
-      <Hackathons />
       <Blogs />
       <Experience />
       <Services />
