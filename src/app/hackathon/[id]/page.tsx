@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/carousel";
 import Sidebar from "@/components/Sidebar";
 import Footer from "@/components/Footer";
+import VideoPlayer from "@/components/VideoPlayer";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -133,14 +134,11 @@ export default async function HackathonPage({
               </Carousel>
               
               {hackathon.videoUrl && (
-                <div className="mt-8 aspect-[16/9] rounded-2xl overflow-hidden border-2.5 border-[var(--pop-border)] shadow-[4px_4px_0px_#1e1b2e] p-2 bg-slate-100 dark:bg-slate-900">
-                  <iframe
-                    src={hackathon.videoUrl}
-                    className="w-full h-full rounded-xl"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
+                <VideoPlayer
+                  src={hackathon.videoUrl}
+                  poster={hackathon.image}
+                  title={hackathon.title}
+                />
               )}
             </div>
 

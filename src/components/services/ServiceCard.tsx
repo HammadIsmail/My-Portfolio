@@ -12,13 +12,14 @@ const ServiceCard = ({ service, index }: ServiceCardProps) => {
   const prefersReducedMotion = useReducedMotion();
 
   const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 12 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: prefersReducedMotion ? 0 : 0.4,
-        delay: prefersReducedMotion ? 0 : index * 0.08,
+        duration: prefersReducedMotion ? 0 : 0.35,
+        delay: prefersReducedMotion ? 0 : Math.min(index, 5) * 0.05,
+        ease: [0.22, 1, 0.36, 1],
       },
     },
   };
@@ -31,9 +32,9 @@ const ServiceCard = ({ service, index }: ServiceCardProps) => {
       viewport={{ once: true, margin: "-40px" }}
       className="h-full"
     >
-      <div className="pop-card-lg p-6 sm:p-8 flex flex-col justify-between h-full hover:translate-y-[-3px] transition-all">
+      <div className="surface-card p-6 flex flex-col justify-between h-full transition-colors duration-150 hover:border-foreground/15">
         <div>
-          <div className="w-full aspect-video rounded-2xl border-2 border-[var(--pop-border)] shadow-[3px_3px_0px_#1e1b2e] mb-4 bg-slate-100 dark:bg-slate-900 flex items-center justify-center p-3">
+          <div className="w-full aspect-video rounded-[10px] border border-foreground/[0.08] mb-4 bg-muted flex items-center justify-center p-3">
             <img
               src={service.image}
               alt={service.imageAlt}
@@ -42,11 +43,11 @@ const ServiceCard = ({ service, index }: ServiceCardProps) => {
             />
           </div>
 
-          <h3 className="text-2xl font-black text-foreground mb-2">
+          <h3 className="text-[20px] font-medium tracking-[-0.01em] text-foreground mb-2">
             {service.title}
           </h3>
 
-          <p className="text-sm text-muted-foreground font-medium leading-relaxed mb-4">
+          <p className="text-[14px] text-muted-foreground leading-[1.6] mb-4">
             {service.description}
           </p>
         </div>
@@ -54,7 +55,7 @@ const ServiceCard = ({ service, index }: ServiceCardProps) => {
         <ul className="flex flex-wrap gap-1.5 pt-2" aria-label={`${service.title} technologies`}>
           {service.technologies.map((tech) => (
             <li key={tech}>
-              <span className="inline-block rounded-full bg-slate-100 dark:bg-slate-800 text-foreground border border-[var(--pop-border)] shadow-[1px_1px_0px_#1e1b2e] px-3 py-1 text-xs font-extrabold">
+              <span className="inline-block rounded-[6px] surface-raised text-muted-foreground px-2.5 py-1 text-[12px] font-mono">
                 {tech}
               </span>
             </li>

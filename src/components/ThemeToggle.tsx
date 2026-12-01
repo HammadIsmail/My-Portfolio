@@ -1,4 +1,5 @@
 "use client";
+
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
@@ -12,21 +13,19 @@ const ThemeToggle = () => {
   }, []);
 
   if (!mounted) {
-    return (
-      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-accent" />
-    );
+    return <div className="w-9 h-9 rounded-[8px] bg-muted" />;
   }
 
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl neo-button transition-all touch-manipulation"
+      className="w-9 h-9 flex items-center justify-center rounded-[8px] surface-raised text-muted-foreground hover:text-foreground transition-[color,background-color,transform] duration-150 active:scale-[0.98] touch-manipulation"
       aria-label="Toggle theme"
     >
       {theme === "dark" ? (
-        <Sun className="w-5 h-5 text-amber-400" />
+        <Sun className="w-4 h-4" strokeWidth={1.5} />
       ) : (
-        <Moon className="w-5 h-5 text-slate-700" />
+        <Moon className="w-4 h-4" strokeWidth={1.5} />
       )}
     </button>
   );

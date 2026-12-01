@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import { usePortfolio } from "@/context/PortfolioContext";
+import VideoPlayer from "@/components/VideoPlayer";
 
 type ProjectDetail = {
   title: string;
@@ -146,14 +147,11 @@ const ProjectCaseStudy = ({ projectId }: { projectId: string }) => {
           </Carousel>
 
           {project.videoUrl && (
-            <div className="mt-8 aspect-[16/9] rounded-2xl overflow-hidden neo-inset p-2">
-              <iframe
-                src={project.videoUrl}
-                className="w-full h-full rounded-xl"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+            <VideoPlayer
+              src={project.videoUrl}
+              poster={project.images?.[0]}
+              title={project.title}
+            />
           )}
         </div>
 

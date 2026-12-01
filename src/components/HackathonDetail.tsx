@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import { usePortfolio } from "@/context/PortfolioContext";
+import VideoPlayer from "@/components/VideoPlayer";
 
 type HackathonDetailProps = {
   title: string;
@@ -149,14 +150,11 @@ const HackathonDetail = ({ hackathonId }: { hackathonId: string }) => {
           </Carousel>
 
           {hackathon.videoUrl && (
-            <div className="mt-8 aspect-[16/9] rounded-2xl overflow-hidden neo-inset p-2">
-              <iframe
-                src={hackathon.videoUrl}
-                className="w-full h-full rounded-xl"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+            <VideoPlayer
+              src={hackathon.videoUrl}
+              poster={hackathon.images?.[0]}
+              title={hackathon.title}
+            />
           )}
         </div>
 

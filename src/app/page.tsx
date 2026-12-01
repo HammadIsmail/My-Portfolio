@@ -4,9 +4,9 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background relative selection:bg-purple-500 selection:text-white">
+    <div className="min-h-screen bg-background relative selection:bg-primary selection:text-primary-foreground">
       <Sidebar />
-      <main className="pt-20 md:pt-24 pb-12 w-full">
+      <main className="pt-16 pb-12 w-full">
         <PortfolioContent />
         <WhatsAppButton />
       </main>

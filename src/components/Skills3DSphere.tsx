@@ -293,14 +293,6 @@ export const Skills3DSphere: React.FC<Skills3DSphereProps> = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
     >
-      {/* Background Radial Glow */}
-      <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-40">
-        <div
-          className="rounded-full bg-primary/20 blur-3xl transition-all duration-700"
-          style={{ width: radius * 2.2, height: radius * 2.2 }}
-        />
-      </div>
-
       {/* Background Constellation Canvas */}
       <canvas
         ref={canvasRef}
@@ -318,7 +310,7 @@ export const Skills3DSphere: React.FC<Skills3DSphereProps> = ({
               key={pt.id}
               className="absolute top-0 left-0 transition-transform duration-75 ease-out"
               style={{
-                transform: `translate3d(${pt.screenX}px, ${pt.screenY}px, 0px) translate(-50%, -50%) scale(${isHovered ? pt.scale * 1.25 : pt.scale
+                transform: `translate3d(${pt.screenX}px, ${pt.screenY}px, 0px) translate(-50%, -50%) scale(${isHovered ? pt.scale * 1.12 : pt.scale
                   })`,
                 opacity: pt.opacity,
                 zIndex: isHovered ? 9999 : pt.zIndex,
@@ -338,26 +330,25 @@ export const Skills3DSphere: React.FC<Skills3DSphereProps> = ({
               }}
             >
               <div
-                className={`group flex items-center gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl transition-all duration-300 backdrop-blur-md cursor-pointer ${isHovered || isSelected
-                    ? "neo-raised ring-2 ring-primary shadow-xl bg-card/95 scale-110"
+                className={`group flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-[10px] border transition-[background-color,border-color] duration-150 cursor-pointer ${isHovered || isSelected
+                    ? "bg-card border-primary text-foreground shadow-sm"
                     : pt.opacity > 0.6
-                      ? "neo-raised-sm bg-card/80 hover:bg-card"
-                      : "neo-inset-sm bg-card/60"
+                      ? "bg-card/90 border-foreground/[0.1] hover:border-foreground/20"
+                      : "bg-card/70 border-foreground/[0.06]"
                   }`}
               >
                 <div
-                  className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center shrink-0"
+                  className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center shrink-0"
                   data-skill={pt.skill.name}
                 >
                   <Icon
                     icon={pt.skill.icon}
-                    className={`w-full h-full transition-transform duration-300 ${isHovered ? "scale-110 rotate-6" : ""
-                      } ${(pt.skill.name === "Kafka" || pt.skill.name === "Neo4j") ? "kafka-neo4j-icon" : ""}`}
+                    className={`w-full h-full ${(pt.skill.name === "Kafka" || pt.skill.name === "Neo4j") ? "kafka-neo4j-icon" : ""}`}
                   />
                 </div>
                 <span
-                  className={`text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap transition-colors ${isHovered || isSelected
-                      ? "text-primary font-bold"
+                  className={`text-[13px] font-medium whitespace-nowrap transition-colors ${isHovered || isSelected
+                      ? "text-primary"
                       : "text-foreground/90"
                     }`}
                 >
@@ -371,24 +362,24 @@ export const Skills3DSphere: React.FC<Skills3DSphereProps> = ({
 
       {/* Floating Active Skill Badge / Tooltip */}
       {(hoveredSkill || selectedSkill) && (
-        <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-2xl neo-raised bg-card/90 backdrop-blur-md border border-primary/30 shadow-2xl flex items-center gap-3 animate-fade-in pointer-events-none z-50">
-          <div className="w-8 h-8 flex items-center justify-center p-1 rounded-xl neo-inset-sm bg-primary/10">
+        <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-[12px] surface-card flex items-center gap-3 pointer-events-none z-50">
+          <div className="w-8 h-8 flex items-center justify-center p-1.5 rounded-[8px] surface-raised">
             <Icon
               icon={(hoveredSkill || selectedSkill)!.icon}
-              className="w-full h-full text-primary"
+              className="w-full h-full text-foreground"
             />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-foreground">
+              <span className="text-[14px] font-medium text-foreground">
                 {(hoveredSkill || selectedSkill)!.name}
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full neo-inset-sm text-primary font-semibold">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-[4px] surface-raised text-muted-foreground">
                 {(hoveredSkill || selectedSkill)!.category}
               </span>
             </div>
             {(hoveredSkill || selectedSkill)!.level && (
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="text-[12px] text-muted-foreground mt-0.5">
                 Proficiency: <span className="text-foreground font-medium">{(hoveredSkill || selectedSkill)!.level}</span>
               </p>
             )}
@@ -397,9 +388,9 @@ export const Skills3DSphere: React.FC<Skills3DSphereProps> = ({
       )}
 
       {/* Drag Instruction Banner */}
-      <div className="absolute top-4 right-4 pointer-events-none flex items-center gap-1.5 px-3 py-1.5 rounded-full neo-inset-sm bg-card/70 text-[11px] text-muted-foreground backdrop-blur-sm">
-        <Icon icon="lucide:move-3d" className="w-3.5 h-3.5 text-primary animate-pulse" />
-        <span>Drag & Rotate 3D</span>
+      <div className="absolute top-4 right-4 pointer-events-none flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] surface-raised text-[11px] font-mono text-muted-foreground">
+        <Icon icon="lucide:move-3d" className="w-3.5 h-3.5" />
+        <span>Drag to rotate</span>
       </div>
     </div>
   );

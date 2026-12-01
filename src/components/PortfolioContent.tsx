@@ -44,7 +44,7 @@ const PortfolioContent = () => {
   }
 
   return (
-    <div className="flex flex-col gap-12 sm:gap-16 max-w-7xl mx-auto px-4 sm:px-6">
+    <div className="flex flex-col gap-16 sm:gap-24 max-w-6xl mx-auto px-4 sm:px-6">
       <Hero />
       <Skills />
       <Projects />

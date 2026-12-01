@@ -10,13 +10,25 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
-import { Loader2, Copy, Check, MessageSquare, Mail } from "lucide-react";
+import { Loader2, Copy, Check, Mail } from "lucide-react";
 import { Icon } from "@iconify/react";
 
 const formSchema = z.object({
-  name: z.string().trim().min(2, { message: "Name must be at least 2 characters" }).max(100, { message: "Name must be less than 100 characters" }),
-  email: z.string().trim().email({ message: "Invalid email address" }).max(255, { message: "Email must be less than 255 characters" }),
-  message: z.string().trim().min(10, { message: "Message must be at least 10 characters" }).max(1000, { message: "Message must be less than 1000 characters" }),
+  name: z
+    .string()
+    .trim()
+    .min(2, { message: "Name must be at least 2 characters" })
+    .max(100, { message: "Name must be less than 100 characters" }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Invalid email address" })
+    .max(255, { message: "Email must be less than 255 characters" }),
+  message: z
+    .string()
+    .trim()
+    .min(10, { message: "Message must be at least 10 characters" })
+    .max(1000, { message: "Message must be less than 1000 characters" }),
 });
 
 const Contact = () => {
@@ -31,12 +43,12 @@ const Contact = () => {
     navigator.clipboard.writeText(contactEmail);
     setCopied(true);
     toast({
-      title: "Copied!",
-      description: "Email address copied to clipboard.",
+      title: "Email copied",
+      description: "Address copied to clipboard.",
     });
     setTimeout(() => setCopied(false), 2500);
   };
-  
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -52,26 +64,25 @@ const Contact = () => {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const result = await emailjs.send(
-        serviceId, 
-        templateId, 
+      await emailjs.send(
+        serviceId,
+        templateId,
         {
           from_name: values.name,
           from_email: values.email,
           to_name: "Hammad",
           message: values.message,
           reply_to: values.email,
-        }, 
+        },
         userId
       );
-      console.log('Email sent successfully!', result.text);
       toast({
-        title: "Message sent!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
+        title: "Message sent",
+        description: "Thank you for reaching out. I will get back to you soon.",
       });
       form.reset();
     } catch (error: any) {
-      console.error('Failed to send email:', error?.text || error);
+      console.error("Failed to send email:", error?.text || error);
       toast({
         title: "Failed to send",
         description: "Something went wrong. Please try again.",
@@ -81,147 +92,153 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16 scroll-mt-24">
-      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+    <section id="contact" className="py-8 sm:py-12 scroll-mt-24">
+      <div className="max-w-4xl mx-auto">
         <div
           ref={ref}
-          className={`pop-card-lg p-5 sm:p-12 text-center transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`surface-panel p-6 sm:p-10 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
           }`}
         >
-          {/* Top Badge: 💬 Let's Connect */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 border-2 border-[var(--pop-border)] font-extrabold text-xs mb-4 shadow-[2.5px_2.5px_0px_#1e1b2e]">
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Let's Connect</span>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            {/* Left Info */}
+            <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
+              <div>
+                <span className="block text-[12px] font-mono text-muted-foreground mb-2">
+                  08 / Contact
+                </span>
+                <h2 className="text-[28px] sm:text-[36px] font-medium tracking-[-0.02em] leading-[1.15] text-foreground mb-3">
+                  Let&apos;s work together
+                </h2>
+                <p className="text-[14px] sm:text-[15px] text-muted-foreground leading-[1.6]">
+                  Available for full-stack roles, AI system architecture, and select product builds.
+                </p>
+              </div>
 
-          {/* Large Headline */}
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-foreground tracking-tight leading-tight mb-4">
-            LET'S BUILD <br />
-            <span className="text-purple-600 dark:text-purple-400">SOMETHING FUN!</span>
-          </h2>
+              <div className="space-y-3">
+                <button
+                  onClick={handleCopyEmail}
+                  className="w-full h-11 px-4 rounded-[8px] surface-raised text-foreground text-[13px] font-mono flex items-center justify-between gap-2 hover:border-foreground/20 active:scale-[0.98] transition-[border-color,transform] duration-150"
+                >
+                  <span className="flex items-center gap-2 truncate">
+                    <Mail className="w-4 h-4 text-muted-foreground flex-shrink-0" strokeWidth={1.5} />
+                    <span className="truncate">{contactEmail}</span>
+                  </span>
+                  <span className="flex items-center gap-1 text-[12px] text-muted-foreground flex-shrink-0">
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </span>
+                </button>
 
-          {/* Subtitle */}
-          <p className="text-xs sm:text-base text-muted-foreground font-medium max-w-xl mx-auto leading-relaxed mb-8">
-            Got an exciting project, a role to fill, or just want to chat about creative code? Drop me a line!
-          </p>
+                <div className="flex items-center gap-2">
+                  <a
+                    href="https://github.com/HammadIsmail"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 h-10 px-4 rounded-[8px] surface-raised text-foreground text-[13px] font-medium hover:border-foreground/20 transition-colors duration-150 inline-flex items-center justify-center gap-2"
+                  >
+                    <Icon icon="lucide:github" className="w-4 h-4 text-muted-foreground" />
+                    <span>GitHub</span>
+                  </a>
 
-          {/* Big Orange Email Pill Button (Copyable & Mobile Responsive) */}
-          <div className="flex justify-center mb-8 px-1">
-            <button
-              onClick={handleCopyEmail}
-              className="w-full max-w-full sm:w-auto px-3.5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-orange-500 hover:bg-orange-400 text-white font-black text-[11px] sm:text-base border-2.5 border-[var(--pop-border)] shadow-[3.5px_3.5px_0px_#1e1b2e] dark:shadow-[3.5px_3.5px_0px_#ffffff] hover:translate-y-[-2px] active:translate-y-[1px] transition-all flex items-center justify-center gap-1.5 sm:gap-2.5 overflow-hidden"
-            >
-              <Mail className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-              <span className="truncate max-w-[170px] sm:max-w-none">{contactEmail}</span>
-              <span className="text-[10px] sm:text-xs opacity-90 underline whitespace-nowrap flex-shrink-0">
-                {copied ? "(Copied!)" : "(Click to copy)"}
-              </span>
-              {copied ? <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" /> : <Copy className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />}
-            </button>
-          </div>
+                  <a
+                    href="https://www.linkedin.com/in/muhammad-hammad-uet/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 h-10 px-4 rounded-[8px] surface-raised text-foreground text-[13px] font-medium hover:border-foreground/20 transition-colors duration-150 inline-flex items-center justify-center gap-2"
+                  >
+                    <Icon icon="lucide:linkedin" className="w-4 h-4 text-muted-foreground" />
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
+              </div>
+            </div>
 
-          {/* Social Link Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
-            <a
-              href="https://github.com/HammadIsmail"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-card hover:bg-slate-100 dark:hover:bg-slate-800 text-foreground font-extrabold text-xs sm:text-sm border-2 border-[var(--pop-border)] shadow-[2.5px_2.5px_0px_#1e1b2e] dark:shadow-[2.5px_2.5px_0px_#ffffff] hover:translate-y-[-2px] transition-all flex items-center gap-2"
-            >
-              <Icon icon="lucide:github" className="w-4 h-4 text-purple-600" />
-              <span>GitHub</span>
-            </a>
+            {/* Right Form */}
+            <div className="lg:col-span-7">
+              <Form {...form}>
+                <form ref={formRef} onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            placeholder="Name"
+                            {...field}
+                            disabled={form.formState.isSubmitting}
+                            className="h-11 rounded-[8px] px-3.5 text-[14px] bg-background border border-foreground/[0.12] focus-visible:ring-1 focus-visible:ring-ring"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-            <a
-              href="https://www.linkedin.com/in/muhammad-hammad-uet/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-card hover:bg-slate-100 dark:hover:bg-slate-800 text-foreground font-extrabold text-xs sm:text-sm border-2 border-[var(--pop-border)] shadow-[2.5px_2.5px_0px_#1e1b2e] dark:shadow-[2.5px_2.5px_0px_#ffffff] hover:translate-y-[-2px] transition-all flex items-center gap-2"
-            >
-              <Icon icon="lucide:linkedin" className="w-4 h-4 text-blue-600" />
-              <span>LinkedIn</span>
-            </a>
-          </div>
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            type="email"
+                            placeholder="Email"
+                            {...field}
+                            disabled={form.formState.isSubmitting}
+                            className="h-11 rounded-[8px] px-3.5 text-[14px] bg-background border border-foreground/[0.12] focus-visible:ring-1 focus-visible:ring-ring"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-          {/* Direct Form */}
-          <div className="pt-8 border-t-2 border-dashed border-[var(--pop-border)] max-w-lg mx-auto">
-            <h3 className="text-xl font-black text-foreground mb-6">Or Send a Direct Message</h3>
-            <Form {...form}>
-              <form ref={formRef} onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <Input
-                          placeholder="Your Name"
-                          {...field}
-                          disabled={form.formState.isSubmitting}
-                          className="h-12 rounded-2xl px-4 font-bold text-sm bg-card border-2 border-[var(--pop-border)] shadow-[2.5px_2.5px_0px_#1e1b2e] focus-visible:ring-2 focus-visible:ring-purple-600"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <Input
-                          type="email"
-                          placeholder="Your Email"
-                          {...field}
-                          disabled={form.formState.isSubmitting}
-                          className="h-12 rounded-2xl px-4 font-bold text-sm bg-card border-2 border-[var(--pop-border)] shadow-[2.5px_2.5px_0px_#1e1b2e] focus-visible:ring-2 focus-visible:ring-purple-600"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Your Message..."
-                          {...field}
-                          disabled={form.formState.isSubmitting}
-                          className="min-h-[140px] rounded-2xl p-4 resize-none font-bold text-sm bg-card border-2 border-[var(--pop-border)] shadow-[2.5px_2.5px_0px_#1e1b2e] focus-visible:ring-2 focus-visible:ring-purple-600"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                
-                <div className="pt-2">
-                  <button 
-                    type="submit" 
-                    className="w-full py-3.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-sm border-2.5 border-[var(--pop-border)] shadow-[4px_4px_0px_#1e1b2e] dark:shadow-[4px_4px_0px_#ffffff] hover:translate-y-[-2px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2"
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Textarea
+                            placeholder="Message"
+                            {...field}
+                            disabled={form.formState.isSubmitting}
+                            className="min-h-[132px] rounded-[8px] p-3.5 resize-none text-[14px] bg-background border border-foreground/[0.12] focus-visible:ring-1 focus-visible:ring-ring"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <button
+                    type="submit"
+                    className="w-full h-11 rounded-[8px] bg-primary text-primary-foreground font-medium text-[14px] hover:opacity-90 active:scale-[0.98] transition-[opacity,transform] duration-150 flex items-center justify-center gap-2"
                     disabled={form.formState.isSubmitting}
                   >
                     {form.formState.isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending Message...</span>
+                        <span>Sending</span>
                       </>
                     ) : (
-                      "Send Message ✦"
+                      "Send message"
                     )}
                   </button>
-                </div>
-              </form>
-            </Form>
+                </form>
+              </Form>
+            </div>
           </div>
         </div>
       </div>
